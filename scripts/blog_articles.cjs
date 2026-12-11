@@ -22,7 +22,8 @@ function invitation(href, copy) {
 function renderBlogCards() {
   return articles.map(article => {
     const mediaStyle = article.card_aspect ? ` style="aspect-ratio: ${escapeHtml(article.card_aspect)};"` : '';
-    const imgStyle = article.cover_position ? ` style="object-position: ${escapeHtml(article.cover_position)};"` : '';
+    const cardImgPos = article.card_position || article.cover_position;
+    const imgStyle = cardImgPos ? ` style="object-position: ${escapeHtml(cardImgPos)};"` : '';
     return `
     <article class="card-editorial blog-card" data-title="${escapeHtml(article.title)}" data-summary="${escapeHtml(article.meta_description)}" data-category="${escapeHtml(article.category)}">
       <div class="card-media"${mediaStyle}><img src="${coverPath(article)}" alt="${escapeHtml(article.image_alt)}" width="${article.image_width}" height="${article.image_height}"${imgStyle} loading="lazy"></div>
