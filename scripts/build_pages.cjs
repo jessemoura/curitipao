@@ -265,7 +265,21 @@ function getFooter() {
 }
 
 // Base HTML Page Wrapper
-function wrapPage({ title, description, canonical, activeRoute, content, schemaJson, extraHead = '', ogImage = 'https://curitipao.com.br/assets/photos/curitipao-111.jpg', ogType = 'website' }) {
+function wrapPage({
+  title,
+  description,
+  canonical,
+  activeRoute,
+  content,
+  schemaJson,
+  extraHead = '',
+  ogImage = 'https://curitipao.com.br/assets/photos/curitipao-111.jpg',
+  ogType = 'website',
+  ogImageWidth = '',
+  ogImageHeight = '',
+  ogImageType = '',
+  ogImageAlt = ''
+}) {
   const jsonLd = schemaJson ? `<script type="application/ld+json">\n${JSON.stringify(schemaJson, null, 2)}\n</script>` : '';
 
   // Normaliza título para que a marca CuritiPão apareça exatamente uma vez
@@ -274,10 +288,48 @@ function wrapPage({ title, description, canonical, activeRoute, content, schemaJ
     cleanTitle = cleanTitle.replace(/\s*[—|-]\s*CuritiPão\b/g, '');
   }
   const pageTitle = cleanTitle.endsWith('CuritiPão') ? cleanTitle : `${cleanTitle} | CuritiPão`;
+  const canonicalUrl = `https://curitipao.com.br${canonical}`;
+  const ogImageDetails = [
+    `<meta property="og:image:secure_url" content="${ogImage}">`,
+    ogImageType ? `<meta property="og:image:type" content="${ogImageType}">` : '',
+    ogImageWidth ? `<meta property="og:image:width" content="${ogImageWidth}">` : '',
+    ogImageHeight ? `<meta property="og:image:height" content="${ogImageHeight}">` : '',
+    ogImageAlt ? `<meta property="og:image:alt" content="${ogImageAlt}">` : ''
+  ].filter(Boolean).join('\n  ');
+  const twitterAltLine = ogImageAlt ? `\n  <meta name="twitter:image:alt" content="${ogImageAlt}">` : '';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${pageTitle}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${canonicalUrl}">
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:title" content="${pageTitle}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="CuritiPão">
+  <meta property="og:image" content="${ogImage}">
+  ${ogImageDetails}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="${canonicalUrl}">
+  <meta name="twitter:title" content="${pageTitle}">
+  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${ogImage}">${twitterAltLine}
+
+  <!-- Favicons Oficiais -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+
   <!-- Google Analytics 4 (CuritiPão Oficial) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JX6VH347DQ"></script>
   <script>
@@ -286,33 +338,6 @@ function wrapPage({ title, description, canonical, activeRoute, content, schemaJ
     gtag('js', new Date());
     gtag('config', 'G-JX6VH347DQ');
   </script>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${pageTitle}</title>
-  <meta name="description" content="${description}">
-  <link rel="canonical" href="https://curitipao.com.br${canonical}">
-
-  <!-- Favicons Oficiais -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-
-  <!-- Open Graph / Redes Sociais -->
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:type" content="${ogType}">
-  <meta property="og:title" content="${pageTitle}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:url" content="https://curitipao.com.br${canonical}">
-  <meta property="og:site_name" content="CuritiPão">
-  <meta property="og:image" content="${ogImage}">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${pageTitle}">
-  <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="${ogImage}">
 
   ${jsonLd}
 
@@ -810,8 +835,8 @@ const bakeryCardsHtml = sortedBakeries.map(b => {
     addressAndScheduleHtml = `
       <div class="bakery-units-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
         ${b.units.map(u => {
-          const unitTheme = getBairroTheme(u.bairro);
-          return `
+      const unitTheme = getBairroTheme(u.bairro);
+      return `
           <div class="bakery-unit-item theme-${unitTheme}" style="background: var(--color-bg); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); border-left: 3px solid var(--card-bairro-color); font-size: 0.86rem; line-height: 1.45;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <strong style="color: var(--card-bairro-color); font-size: 0.88rem;">Unidade ${u.bairro}</strong>
@@ -829,7 +854,7 @@ const bakeryCardsHtml = sortedBakeries.map(b => {
             </div>
           </div>
           `;
-        }).join('')}
+    }).join('')}
       </div>
     `;
     footerMapBtnHtml = '';
@@ -2292,8 +2317,8 @@ console.log('Generated roteiros/onde-comer-croissant-em-curitiba/index.html');
 // -------------------------------------------------------------
 ensureDir('./roteiros/guia-padarias-curitiba-por-bairro');
 
-const guia30PadariasFile = fs.existsSync('./curitipao-30-padarias.txt') 
-  ? './curitipao-30-padarias.txt' 
+const guia30PadariasFile = fs.existsSync('./curitipao-30-padarias.txt')
+  ? './curitipao-30-padarias.txt'
   : (fs.existsSync('./docs/guia-30-padarias.md') ? './docs/guia-30-padarias.md' : null);
 
 const roteiro30PadariasSchema = {
@@ -2518,10 +2543,15 @@ ${renderBlogCards()}
 `;
 
 const blogHtml = wrapPage({
-  title: 'Blog • Pães, padarias e histórias de Curitiba',
-  description: 'Leia artigos, reportagens e histórias sobre a panificação de Curitiba no Blog oficial do CuritiPão.',
+  title: 'Blog: Pães, padarias e histórias de Curitiba',
+  description: 'Artigos, reportagens, novidades e histórias sobre padarias artesanais e a panificação de Curitiba no Blog oficial do CuritiPão.',
   canonical: '/blog/',
   activeRoute: '/blog/',
+  ogImage: 'https://curitipao.com.br/assets/photos/blog/festival-conjunto-paes.jpg',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '1200',
+  ogImageHeight: '801',
+  ogImageAlt: 'Mesa com variedade de pães artesanais das padarias de Curitiba participantes do CuritiPão.',
   content: blogContent
 });
 fs.writeFileSync('./blog/index.html', blogHtml, 'utf8');
