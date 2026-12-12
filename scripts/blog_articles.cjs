@@ -4,6 +4,7 @@ const markdown = require('markdown-it')({ html: false, linkify: true });
 const articles = require('../content/blog/articles.json');
 const { getNatalRequinteBodyHtml } = require('./natal_requinte_article.cjs');
 const { getPandoroBodyHtml } = require('./pandoro_article.cjs');
+const { getDiferencasNatalBodyHtml } = require('./diferencas_natal_article.cjs');
 
 const site = 'https://curitipao.com.br';
 const invitationArticle = '/blog/indicar-cadastrar-padaria-curitipao/';
@@ -45,6 +46,9 @@ function renderBody(article) {
   }
   if (article.custom_body === 'pandoro') {
     return getPandoroBodyHtml();
+  }
+  if (article.custom_body === 'diferencas_natal') {
+    return getDiferencasNatalBodyHtml();
   }
   const [intro, ...sections] = article.body_markdown.split(/(?=^## )/m);
   const callout = article.slug_suggested === invitationArticle
