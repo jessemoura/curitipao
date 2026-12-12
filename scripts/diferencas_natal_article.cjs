@@ -77,7 +77,7 @@ function getDiferencasNatalBodyHtml() {
 
       <figure class="article-internal-figure" style="max-width: min(100%, 520px);">
         <img
-          src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp"
+          src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.jpg"
           alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã."
           width="1280"
           height="720"

@@ -39,7 +39,7 @@ function getStollenArticleContent() {
 
       <!-- Imagem de Capa Principal (16:9) -->
       <figure class="roteiro-bakery-figure roteiro-cover-figure" style="border-radius: var(--radius-lg); margin-bottom: 35px; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); overflow: hidden; position: relative;">
-        <img src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp" alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina." class="roteiro-bakery-img" width="1280" height="720" style="aspect-ratio: 16 / 9; object-fit: cover; width: 100%; max-height: 480px; display: block;" fetchpriority="high">
+        <img src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.jpg" alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina." class="roteiro-bakery-img" width="1280" height="720" style="aspect-ratio: 16 / 9; object-fit: cover; width: 100%; max-height: 480px; display: block;" fetchpriority="high">
         <figcaption class="roteiro-bakery-caption">
           <span class="roteiro-photo-credit">Imagem ilustrativa</span>
           <span style="font-size: 0.82rem; color: var(--color-text-muted);">Stollen natalino com frutas secas, cobertura de açúcar e recheio de marzipã.</span>

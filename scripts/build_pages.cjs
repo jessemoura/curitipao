@@ -1387,7 +1387,7 @@ const roteirosContent = `
         <article class="card-editorial" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
           <div class="card-media" style="min-height: 260px; height: 100%;">
             <a href="/roteiros/onde-comprar-stollen-em-curitiba/" style="display: block; height: 100%;">
-              <img src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp" alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina." width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+              <img src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.jpg" alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina." width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
             </a>
           </div>
           <div class="card-body" style="padding: 28px; display: flex; flex-direction: column; justify-content: center;">
@@ -1412,7 +1412,7 @@ const roteirosContent = `
         <article class="card-editorial" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
           <div class="card-media" style="min-height: 260px; height: 100%;">
             <a href="/roteiros/guia-padarias-curitiba-por-bairro/" style="display: block; height: 100%;">
-              <img src="/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.webp" alt="30 padarias em Curitiba para conhecer, bairro por bairro" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+              <img src="/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.jpg" alt="30 padarias em Curitiba para conhecer, bairro por bairro" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
             </a>
           </div>
           <div class="card-body" style="padding: 28px; display: flex; flex-direction: column; justify-content: center;">
@@ -1462,7 +1462,7 @@ const roteirosContent = `
         <article class="card-editorial" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
           <div class="card-media" style="min-height: 260px; height: 100%;">
             <a href="/roteiros/onde-comer-croissant-em-curitiba/" style="display: block; height: 100%;">
-              <img src="/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.webp" alt="Onde comer croissant no estilo francês em Curitiba" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+              <img src="/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.jpg" alt="Onde comer croissant no estilo francês em Curitiba" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
             </a>
           </div>
           <div class="card-body" style="padding: 28px; display: flex; flex-direction: column; justify-content: center;">
@@ -2300,7 +2300,7 @@ const roteiroCroissantSchema = {
   "alternativeHeadline": "Onde comer croissant em Curitiba: 10 lugares no estilo francês",
   "description": "Descubra onde comer croissant em Curitiba. Veja 10 padarias, cafés e confeitarias que servem croissant artesanal no estilo francês, puro e sem recheio.",
   "image": [
-    "https://curitipao.com.br/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.webp"
+    "https://curitipao.com.br/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.jpg"
   ],
   "datePublished": "2026-11-25T12:00:00-03:00",
   "dateModified": "2026-11-25T12:00:00-03:00",
@@ -2331,7 +2331,11 @@ const roteiroCroissantHtml = wrapPage({
   canonical: '/roteiros/onde-comer-croissant-em-curitiba/',
   activeRoute: '/roteiros/',
   ogType: 'article',
-  ogImage: 'https://curitipao.com.br/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.webp',
+  ogImage: 'https://curitipao.com.br/assets/photos/roteiros/onde-comer-croissant-em-curitiba/capa-croissant-curitiba-16x9.jpg',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '960',
+  ogImageHeight: '540',
+  ogImageAlt: 'Seleção de croissants artesanais no estilo francês em Curitiba',
   schemaJson: roteiroCroissantSchema,
   content: getCroissantArticleContent()
 });
@@ -2354,7 +2358,7 @@ const roteiro30PadariasSchema = {
   "alternativeHeadline": "30 padarias em Curitiba para conhecer por bairro",
   "description": "Conheça 30 padarias em Curitiba por bairro, com endereços e dicas do que pedir, do pão de fermentação natural ao croissant e ao café da manhã.",
   "image": [
-    "https://curitipao.com.br/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.webp"
+    "https://curitipao.com.br/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.jpg"
   ],
   "datePublished": "2026-11-25T12:00:00-03:00",
   "dateModified": "2026-11-25T12:00:00-03:00",
@@ -2388,7 +2392,11 @@ const roteiro30PadariasHtml = wrapPage({
   canonical: '/roteiros/guia-padarias-curitiba-por-bairro/',
   activeRoute: '/roteiros/',
   ogType: 'article',
-  ogImage: 'https://curitipao.com.br/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.webp',
+  ogImage: 'https://curitipao.com.br/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.jpg',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '960',
+  ogImageHeight: '540',
+  ogImageAlt: '30 padarias em Curitiba para conhecer, bairro por bairro',
   schemaJson: roteiro30PadariasSchema,
   content: guia30PadariasContent
 });
@@ -2401,7 +2409,7 @@ console.log('Generated roteiros/guia-padarias-curitiba-por-bairro/index.html');
 ensureDir('./roteiros/onde-comprar-stollen-em-curitiba');
 
 const roteiroStollenUrl = 'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/';
-const roteiroStollenImage = 'https://curitipao.com.br/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp';
+const roteiroStollenImage = 'https://curitipao.com.br/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.jpg';
 
 const roteiroStollenSchema = {
   "@context": "https://schema.org",
@@ -2740,7 +2748,11 @@ const artigoHtml = wrapPage({
   description: 'Conheça a história e a nova fase do CuritiPão, agora estabelecido como guia permanente da panificação curitibana durante o ano todo.',
   canonical: '/blog/o-curitipao-continua/',
   activeRoute: '/blog/',
-  ogImage: 'https://curitipao.com.br/assets/photos/curitipao-108%20(1).jpg',
+  ogImage: 'https://curitipao.com.br/assets/photos/blog/festival-conjunto-paes.jpg',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '1200',
+  ogImageHeight: '801',
+  ogImageAlt: 'Pães e fornos de Curitiba',
   content: artigoContent,
   schemaJson: {
     "@context": "https://schema.org",

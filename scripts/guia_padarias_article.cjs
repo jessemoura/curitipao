@@ -247,7 +247,7 @@ function renderGuiaPadariasHtml(markdownContent) {
 
       <!-- Imagem de Capa Principal (16:9) Única -->
       <figure class="roteiro-bakery-figure roteiro-cover-figure" style="border-radius: var(--radius-lg); margin-bottom: 35px; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); overflow: hidden; position: relative;">
-        <img src="/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.webp" alt="Seleção de pães artesanais de fermentação natural variados, incluindo pães de campo, baguetes e pães rústicos" class="roteiro-bakery-img" width="960" height="540" style="aspect-ratio: 16/9; object-fit: cover; width: 100%; max-height: 480px; display: block;" loading="eager">
+        <img src="/assets/photos/roteiros/guia-padarias-curitiba-por-bairro/capa-guia-padarias-16x9.jpg" alt="Seleção de pães artesanais de fermentação natural variados, incluindo pães de campo, baguetes e pães rústicos" class="roteiro-bakery-img" width="960" height="540" style="aspect-ratio: 16/9; object-fit: cover; width: 100%; max-height: 480px; display: block;" loading="eager">
         <figcaption class="roteiro-bakery-caption" style="padding: 10px 16px; background: var(--color-surface); font-size: 0.82rem; color: var(--color-text-muted); border-top: 1px solid var(--color-border); text-align: right;">
           <span style="font-style: italic;">Imagem ilustrativa</span>
         </figcaption>

@@ -10,16 +10,16 @@
     "datePublished": "2026-12-12",
     "display_date": "12 de dezembro de 2026",
     "omit_date_modified": true,
-    "image": "/assets/photos/blog/stollen-pandoro-panetone-diferencas/stollen-pandoro-panetone-diferencas.webp",
-    "share_image": "/assets/photos/blog/stollen-pandoro-panetone-diferencas/stollen-pandoro-panetone-diferencas.webp",
-    "share_width": 1672,
-    "share_height": 941,
-    "share_type": "image/webp",
+    "image": "/assets/photos/blog/stollen-pandoro-panetone-diferencas/stollen-pandoro-panetone-diferencas.jpg",
+    "share_image": "/assets/photos/blog/stollen-pandoro-panetone-diferencas/stollen-pandoro-panetone-diferencas.jpg",
+    "share_width": 1200,
+    "share_height": 675,
+    "share_type": "image/jpeg",
     "image_alt": "Stollen à esquerda, pandoro ao centro e panetone à direita, com fatias em uma mesa natalina.",
     "image_caption": "Imagem ilustrativa",
     "image_credit": "",
-    "image_width": 1672,
-    "image_height": 941,
+    "image_width": 1200,
+    "image_height": 675,
     "cover_aspect": "16 / 9",
     "cover_position": "center center",
     "card_position": "center center",
@@ -51,11 +51,11 @@
     "datePublished": "2026-12-11",
     "display_date": "11 de dezembro de 2026",
     "omit_date_modified": true,
-    "image": "natal-padaria-requinte-2026/natal-padaria-requinte-curitiba-2026.webp",
-    "share_image": "natal-padaria-requinte-2026/natal-padaria-requinte-curitiba-2026.webp",
+    "image": "natal-padaria-requinte-2026/natal-padaria-requinte-curitiba-2026.jpg",
+    "share_image": "natal-padaria-requinte-2026/natal-padaria-requinte-curitiba-2026.jpg",
     "share_width": 1285,
     "share_height": 1012,
-    "share_type": "image/webp",
+    "share_type": "image/jpeg",
     "image_alt": "Cesta natalina da Padaria Requinte com panetones, doces e produtos para presentear em Curitiba.",
     "image_caption": "Cesta natalina da Padaria Requinte com panetones e doces para presentear",
     "image_credit": "",
@@ -93,16 +93,16 @@
     "datePublished": "2026-12-12",
     "display_date": "12 de dezembro de 2026",
     "omit_date_modified": true,
-    "image": "/assets/photos/roteiros/onde-comprar-pandoro-em-curitiba/pandoro-natal-curitiba.webp",
-    "share_image": "/assets/photos/roteiros/onde-comprar-pandoro-em-curitiba/pandoro-natal-curitiba.webp",
-    "share_width": 1672,
-    "share_height": 941,
-    "share_type": "image/webp",
+    "image": "/assets/photos/roteiros/onde-comprar-pandoro-em-curitiba/pandoro-natal-curitiba.jpg",
+    "share_image": "/assets/photos/roteiros/onde-comprar-pandoro-em-curitiba/pandoro-natal-curitiba.jpg",
+    "share_width": 1200,
+    "share_height": 675,
+    "share_type": "image/jpeg",
     "image_alt": "Dois pandoros em uma mesa natalina, um tradicional com açúcar de confeiteiro e outro cortado com recheio cremoso.",
     "image_caption": "Imagem ilustrativa",
     "image_credit": "",
-    "image_width": 1672,
-    "image_height": 941,
+    "image_width": 1200,
+    "image_height": 675,
     "cover_aspect": "16 / 9",
     "cover_position": "center center",
     "card_position": "center center",
@@ -434,9 +434,13 @@
         "url": "/blog/comprar-pao-artesanal-perguntas/"
       }
     ],
-    "image": "festival-conjunto-paes.webp",
+    "image": "festival-conjunto-paes.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "festival-conjunto-paes.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Café da manhã em Curitiba: planeje uma visita à padaria",
@@ -462,9 +466,13 @@
         "url": "/blog/paes-doces-para-cafe/"
       }
     ],
-    "image": "maca-organica-sonho.webp",
+    "image": "maca-organica-sonho.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "maca-organica-sonho.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Como montar um roteiro de padarias em Curitiba",
@@ -490,9 +498,13 @@
         "url": "/blog/passeio-padaria-com-criancas/"
       }
     ],
-    "image": "america-broabrie.webp",
+    "image": "america-broabrie.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "america-broabrie.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "O que perguntar antes de comprar um pão artesanal",
@@ -518,9 +530,13 @@
         "url": "/blog/pao-integral-multigraos-diferenca/"
       }
     ],
-    "image": "bonin-pao-do-bosque-corte.webp",
+    "image": "bonin-pao-do-bosque-corte.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "bonin-pao-do-bosque-corte.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Como encomendar pães para encontros e refeições em casa",
@@ -546,9 +562,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "confraria-baguete-veneza.webp",
+    "image": "confraria-baguete-veneza.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "confraria-baguete-veneza.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Uma mesa de café com pães para receber em casa",
@@ -574,9 +594,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "festival-conjunto-paes.webp",
+    "image": "festival-conjunto-paes.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "festival-conjunto-paes.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Festival CuritiPão 2026: um encontro de 15 padarias",
@@ -602,9 +626,13 @@
         "url": "/blog/paes-doces-para-cafe/"
       }
     ],
-    "image": "festival-conjunto-paes.webp",
+    "image": "festival-conjunto-paes.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "festival-conjunto-paes.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Um passeio à padaria com crianças: ideias para planejar",
@@ -630,9 +658,13 @@
         "url": "/blog/comprar-pao-artesanal-perguntas/"
       }
     ],
-    "image": "sphair-bagel-corte.webp",
-    "image_width": 733,
-    "image_height": 1100
+    "image": "sphair-bagel-inteiro.jpg",
+    "image_width": 1200,
+    "image_height": 800,
+    "share_image": "sphair-bagel-inteiro.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Por trás do balcão: como conhecer as histórias de uma padaria",
@@ -658,9 +690,13 @@
         "url": "/blog/indicar-cadastrar-padaria-curitipao/"
       }
     ],
-    "image": "fabrika-pao-de-campanha.webp",
+    "image": "fabrika-pao-de-campanha.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "fabrika-pao-de-campanha.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Indique uma padaria ou apresente seu estabelecimento ao CuritiPão",
@@ -686,9 +722,13 @@
         "url": "/blog/historias-de-padarias-quem-faz-pao/"
       }
     ],
-    "image": "america-broabrie.webp",
+    "image": "america-broabrie.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "america-broabrie.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Pão de fermentação natural: entenda o termo antes de escolher",
@@ -714,9 +754,13 @@
         "url": "/blog/hidratacao-massa-pao-como-calcular/"
       }
     ],
-    "image": "bonin-pao-do-bosque-corte.webp",
+    "image": "bonin-pao-do-bosque-corte.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "bonin-pao-do-bosque-corte.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Casca e miolo: um jeito de observar os pães sem buscar um padrão único",
@@ -742,9 +786,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "familia-farinha-integral-corte.webp",
+    "image": "familia-farinha-integral-corte.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "familia-farinha-integral-corte.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Integral, multigrãos e pão com sementes: o que perguntar",
@@ -770,9 +818,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "familia-farinha-integral-corte.webp",
+    "image": "familia-farinha-integral-corte.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "familia-farinha-integral-corte.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Ciabatta na mesa: escolhas para compartilhar e montar sanduíches",
@@ -798,9 +850,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "marcolini-ciabatta.webp",
+    "image": "marcolini-ciabatta.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "marcolini-ciabatta.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Pães doces para o café: uma escolha para cada encontro",
@@ -826,9 +882,13 @@
         "url": "/blog/festival-curitipao-2026-participantes-memoria/"
       }
     ],
-    "image": "felipane-babka.webp",
+    "image": "felipane-babka.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "felipane-babka.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Como congelar pão para organizar o consumo em casa",
@@ -854,9 +914,13 @@
         "url": "/blog/pao-para-sanduiche-como-escolher/"
       }
     ],
-    "image": "familia-farinha-integral-corte.webp",
+    "image": "familia-farinha-integral-corte.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "familia-farinha-integral-corte.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Hidratação da massa de pão: contas explicadas com exemplos",
@@ -882,9 +946,13 @@
         "url": "/blog/como-ler-receita-pao/"
       }
     ],
-    "image": "fabrika-pao-de-campanha.webp",
+    "image": "fabrika-pao-de-campanha.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "fabrika-pao-de-campanha.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Antes de comprar utensílios para pão, leia a receita",
@@ -910,9 +978,13 @@
         "url": "/blog/pao-fermentacao-natural-o-que-e/"
       }
     ],
-    "image": "confraria-baguete-veneza.webp",
+    "image": "confraria-baguete-veneza.jpg",
     "image_width": 1200,
-    "image_height": 800
+    "image_height": 800,
+    "share_image": "confraria-baguete-veneza.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   },
   {
     "title": "Receita de pão: o que conferir antes de misturar os ingredientes",
@@ -938,9 +1010,13 @@
         "url": "/blog/pao-fermentacao-natural-o-que-e/"
       }
     ],
-    "image": "festival-conjunto-paes.webp",
+    "image": "festival-conjunto-paes.jpg",
     "image_width": 1200,
-    "image_height": 801
+    "image_height": 801,
+    "share_image": "festival-conjunto-paes.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 801
   },
   {
     "title": "Como escolher o pão para o sanduíche que você quer montar",
@@ -966,8 +1042,12 @@
         "url": "/blog/ciabatta-como-escolher-servir/"
       }
     ],
-    "image": "sphair-bagel-corte.webp",
-    "image_width": 733,
-    "image_height": 1100
+    "image": "sphair-bagel-inteiro.jpg",
+    "image_width": 1200,
+    "image_height": 800,
+    "share_image": "sphair-bagel-inteiro.jpg",
+    "share_type": "image/jpeg",
+    "share_width": 1200,
+    "share_height": 800
   }
 ]
