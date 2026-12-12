@@ -3276,3 +3276,120 @@ p:last-child {
   display: grid;
   gap: 8px;
 }
+
+/* Roteiros — Seções Editoriais, Tabela Comparativa e Fontes */
+.roteiro-editorial-block {
+  margin: 34px 0;
+}
+
+.roteiro-editorial-block h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  color: var(--color-primary);
+  margin: 0 0 14px;
+}
+
+.roteiro-editorial-block p {
+  font-size: 1.03rem;
+  line-height: 1.75;
+  color: var(--color-text);
+  margin: 0 0 16px;
+}
+
+.roteiro-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 24px 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.roteiro-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.roteiro-compare-table thead th {
+  background: var(--color-bg-alt);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 13px 14px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.roteiro-compare-table tbody th,
+.roteiro-compare-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: top;
+  color: var(--color-text);
+}
+
+.roteiro-compare-table tbody th {
+  font-weight: 600;
+  color: var(--color-primary);
+  width: 24%;
+}
+
+.roteiro-compare-table tbody tr:last-child th,
+.roteiro-compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 540px) {
+  .roteiro-compare-table {
+    font-size: 0.8rem;
+  }
+  .roteiro-compare-table thead th,
+  .roteiro-compare-table tbody th,
+  .roteiro-compare-table tbody td {
+    padding: 9px 7px;
+  }
+}
+
+.roteiro-table-note {
+  font-size: 0.88rem !important;
+  color: var(--color-text-muted) !important;
+  font-style: italic;
+  margin-bottom: 20px !important;
+}
+
+.roteiro-sources-box {
+  margin-top: 32px;
+  padding: 18px 20px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.roteiro-sources-box h2 {
+  font-size: 0.98rem;
+  margin: 0 0 10px;
+  color: var(--color-text);
+}
+
+.roteiro-sources-box ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  display: grid;
+  gap: 6px;
+}
+
+.roteiro-sources-box a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .roteiro-sources-box a {
+  color: var(--color-accent-light);
+}
