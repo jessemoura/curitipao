@@ -3835,7 +3835,8 @@ const publicUrls = [
 
 const customSitemapDates = {
   'https://curitipao.com.br/blog/natal-padaria-requinte-curitiba-2026/': '2026-12-11',
-  'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/': '2026-12-11'
+  'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/': '2026-12-11',
+  'https://curitipao.com.br/blog/pandoro-pao-de-natal-italiano/': '2026-12-12'
 };
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

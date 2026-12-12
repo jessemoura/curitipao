@@ -3,13 +3,15 @@ const path = require('node:path');
 const markdown = require('markdown-it')({ html: false, linkify: true });
 const articles = require('../content/blog/articles.json');
 const { getNatalRequinteBodyHtml } = require('./natal_requinte_article.cjs');
+const { getPandoroBodyHtml } = require('./pandoro_article.cjs');
 
 const site = 'https://curitipao.com.br';
 const invitationArticle = '/blog/indicar-cadastrar-padaria-curitipao/';
 const invitationLabel = 'Apresente sua padaria ao CuritiPão';
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => htmlEntities[char]);
-const coverPath = article => '/assets/photos/blog/' + article.image;
+const resolveAssetPath = value => (String(value || '').startsWith('/') ? value : '/assets/photos/blog/' + value);
+const coverPath = article => resolveAssetPath(article.image);
 const blogUrls = articles.map(article => site + article.slug_suggested);
 
 function invitation(href, copy) {
@@ -41,6 +43,9 @@ function renderBody(article) {
   if (article.custom_body === 'natal_requinte') {
     return getNatalRequinteBodyHtml();
   }
+  if (article.custom_body === 'pandoro') {
+    return getPandoroBodyHtml();
+  }
   const [intro, ...sections] = article.body_markdown.split(/(?=^## )/m);
   const callout = article.slug_suggested === invitationArticle
     ? invitation('/contato/', 'Você tem uma padaria em Curitiba? Conte à nossa equipe a história da sua casa e quais são as suas especialidades.')
@@ -56,6 +61,7 @@ function renderSeriesNav(article) {
     { slug: '/blog/lavash-pao-tradicional-armenia/', title: 'Lavash: o pão fininho que carrega uma tradição da Armênia' },
     { slug: '/blog/shokupan-pao-japones/', title: 'Shokupan: conheça o pão japonês de miolo macio' },
     { slug: '/blog/origem-do-panetone/', title: 'Qual é a origem do panetone? História, tradição e lendas' },
+    { slug: '/blog/pandoro-pao-de-natal-italiano/', title: 'Pandoro: o pão de Natal italiano que não leva frutas cristalizadas' },
     { slug: '/blog/historia-da-baguete-francesa/', title: 'Baguete francesa: a história do pão que virou símbolo da França' },
     { slug: '/blog/pumpernickel-pao-alemao/', title: 'Pumpernickel: conheça o pão alemão de preparo prolongado' }
   ];
@@ -78,7 +84,7 @@ function writeBlogArticles(wrapPage) {
   for (const article of articles) {
     const title = escapeHtml(article.title);
     const coverUrl = site + coverPath(article);
-    const ogImage = article.share_image ? site + '/assets/photos/blog/' + article.share_image : coverUrl;
+    const ogImage = article.share_image ? site + resolveAssetPath(article.share_image) : coverUrl;
     const authorName = article.author || 'Curadoria CuritiPão';
     const related = article.related_articles.map(link =>
       `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.title)}</a></li>`
@@ -137,12 +143,10 @@ function writeBlogArticles(wrapPage) {
         </div>
       </section>`;
 
-    const extraHead = `
-  <meta property="og:image:width" content="${article.share_width || 1200}">
-  <meta property="og:image:height" content="${article.share_height || (article.share_image ? 630 : 675)}">
-  <meta property="og:image:type" content="${article.share_type || (article.share_image ? 'image/jpeg' : 'image/webp')}">
-  <meta property="og:image:alt" content="${escapeHtml(article.image_alt)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(article.image_alt)}">`;
+    const ogImageWidth = String(article.share_width || 1200);
+    const ogImageHeight = String(article.share_height || (article.share_image ? 630 : 675));
+    const ogImageType = article.share_type || (article.share_image ? 'image/jpeg' : 'image/webp');
+    const ogImageAlt = escapeHtml(article.image_alt);
 
     const blogPostingSchema = {
       '@type': 'BlogPosting',
@@ -187,8 +191,11 @@ function writeBlogArticles(wrapPage) {
       activeRoute: '/blog/',
       ogType: 'article',
       ogImage,
+      ogImageWidth,
+      ogImageHeight,
+      ogImageType,
+      ogImageAlt,
       content,
-      extraHead,
       schemaJson
     });
     const output = path.resolve('.' + article.slug_suggested, 'index.html');
