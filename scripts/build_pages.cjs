@@ -274,12 +274,12 @@ function wrapPage({
   content,
   schemaJson,
   extraHead = '',
-  ogImage = 'https://curitipao.com.br/assets/photos/curitipao-111.jpg',
+  ogImage = 'https://curitipao.com.br/assets/photos/blog/festival-conjunto-paes.jpg',
   ogType = 'website',
-  ogImageWidth = '',
-  ogImageHeight = '',
-  ogImageType = '',
-  ogImageAlt = ''
+  ogImageWidth = '1200',
+  ogImageHeight = '801',
+  ogImageType = 'image/jpeg',
+  ogImageAlt = 'Mesa com variedade de pães artesanais de padarias de Curitiba participantes do CuritiPão.'
 }) {
   const jsonLd = schemaJson ? `<script type="application/ld+json">\n${JSON.stringify(schemaJson, null, 2)}\n</script>` : '';
 
@@ -2459,9 +2459,9 @@ const roteiroStollenHtml = wrapPage({
   activeRoute: '/roteiros/',
   ogType: 'article',
   ogImage: roteiroStollenImage,
-  ogImageType: 'image/webp',
-  ogImageWidth: '1280',
-  ogImageHeight: '720',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '1200',
+  ogImageHeight: '675',
   ogImageAlt: 'Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina.',
   schemaJson: roteiroStollenSchema,
   content: getStollenArticleContent()
