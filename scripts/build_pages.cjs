@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle } = require('./blog_articles.cjs');
 const { getCroissantArticleContent } = require('./croissant_article.cjs');
+const { getStollenArticleContent } = require('./stollen_article.cjs');
 const { renderGuiaPadariasHtml } = require('./guia_padarias_article.cjs');
 const blogArticlesData = require('../content/blog/articles.json');
 const totalBlogArticlesCount = 1 + blogArticlesData.length;
@@ -1382,6 +1383,31 @@ const roteirosContent = `
       </div>
 
       <div class="card-grid">
+        <!-- Roteiro Publicado: Onde comprar Stollen em Curitiba -->
+        <article class="card-editorial" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
+          <div class="card-media" style="min-height: 260px; height: 100%;">
+            <a href="/roteiros/onde-comprar-stollen-em-curitiba/" style="display: block; height: 100%;">
+              <img src="/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp" alt="Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina." width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+            </a>
+          </div>
+          <div class="card-body" style="padding: 28px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="badge badge-gold">Roteiro Temático</span>
+              <span class="card-tag" style="margin: 0;">Onde comprar • Natal 2026 • 5 Lugares</span>
+            </div>
+            <h2 class="card-title" style="font-size: 1.6rem; margin-bottom: 12px; line-height: 1.3;">
+              <a href="/roteiros/onde-comprar-stollen-em-curitiba/" style="color: var(--color-primary); text-decoration: none;">Onde comprar Stollen em Curitiba: 5 lugares para experimentar o tradicional pão de Natal alemão</a>
+            </h2>
+            <p class="card-desc" style="font-size: 1rem; line-height: 1.6; margin-bottom: 20px; color: var(--color-text);">
+              Descubra o que é Stollen, a origem do tradicional pão de Natal alemão e 5 lugares para comprar essa especialidade em Curitiba no Natal de 2026.
+            </p>
+            <div class="card-footer" style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--color-border); flex-wrap: wrap; gap: 10px;">
+              <span style="font-size: 0.85rem; color: var(--color-text-muted); font-style: italic;">Curadoria CuritiPão • Natal 2026</span>
+              <a href="/roteiros/onde-comprar-stollen-em-curitiba/" class="btn btn-primary">Abrir roteiro &rarr;</a>
+            </div>
+          </div>
+        </article>
+
         <!-- Roteiro Publicado: 30 padarias em Curitiba para conhecer, bairro por bairro -->
         <article class="card-editorial" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
           <div class="card-media" style="min-height: 260px; height: 100%;">
@@ -2368,6 +2394,72 @@ const roteiro30PadariasHtml = wrapPage({
 });
 fs.writeFileSync('./roteiros/guia-padarias-curitiba-por-bairro/index.html', roteiro30PadariasHtml, 'utf8');
 console.log('Generated roteiros/guia-padarias-curitiba-por-bairro/index.html');
+
+// -------------------------------------------------------------
+// PAGE 5E: ROTEIRO INDIVIDUAL - ONDE COMPRAR STOLLEN EM CURITIBA (/roteiros/onde-comprar-stollen-em-curitiba/)
+// -------------------------------------------------------------
+ensureDir('./roteiros/onde-comprar-stollen-em-curitiba');
+
+const roteiroStollenUrl = 'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/';
+const roteiroStollenImage = 'https://curitipao.com.br/assets/photos/roteiros/onde-comprar-stollen-em-curitiba/stollen-natal-curitiba.webp';
+
+const roteiroStollenSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://curitipao.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Roteiros", "item": "https://curitipao.com.br/roteiros/" },
+        { "@type": "ListItem", "position": 3, "name": "Onde comprar Stollen em Curitiba", "item": roteiroStollenUrl }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Onde comprar Stollen em Curitiba: 5 lugares para experimentar o tradicional pão de Natal alemão",
+      "alternativeHeadline": "Onde comprar Stollen em Curitiba: 5 lugares para o Natal 2026",
+      "description": "Descubra o que é Stollen, a origem do tradicional pão de Natal alemão e 5 lugares para comprar essa especialidade em Curitiba no Natal de 2026.",
+      "image": [roteiroStollenImage],
+      "datePublished": "2026-12-11T12:00:00-03:00",
+      "author": {
+        "@type": "Organization",
+        "name": "Curadoria CuritiPão",
+        "url": "https://curitipao.com.br/sobre/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CuritiPão",
+        "url": "https://curitipao.com.br",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://curitipao.com.br/assets/logos/curitipao-logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": roteiroStollenUrl
+      },
+      "keywords": "onde comprar stollen em Curitiba, stollen Curitiba, stollen Natal 2026 Curitiba, pão de Natal alemão Curitiba, Christstollen Curitiba"
+    }
+  ]
+};
+
+const roteiroStollenHtml = wrapPage({
+  title: 'Onde comprar Stollen em Curitiba: 5 lugares para o Natal 2026',
+  description: 'Descubra o que é Stollen, a origem do tradicional pão de Natal alemão e 5 lugares para comprar essa especialidade em Curitiba no Natal de 2026.',
+  canonical: '/roteiros/onde-comprar-stollen-em-curitiba/',
+  activeRoute: '/roteiros/',
+  ogType: 'article',
+  ogImage: roteiroStollenImage,
+  ogImageType: 'image/webp',
+  ogImageWidth: '1280',
+  ogImageHeight: '720',
+  ogImageAlt: 'Stollen com frutas secas, cobertura de açúcar e uma versão com marzipã, apresentados em uma mesa natalina.',
+  schemaJson: roteiroStollenSchema,
+  content: getStollenArticleContent()
+});
+fs.writeFileSync('./roteiros/onde-comprar-stollen-em-curitiba/index.html', roteiroStollenHtml, 'utf8');
+console.log('Generated roteiros/onde-comprar-stollen-em-curitiba/index.html');
 
 
 // -------------------------------------------------------------
@@ -3728,6 +3820,7 @@ const publicUrls = [
   'https://curitipao.com.br/roteiros/',
   'https://curitipao.com.br/roteiros/padarias-em-curitiba-por-bairro/',
   'https://curitipao.com.br/roteiros/onde-comer-croissant-em-curitiba/',
+  'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/',
   'https://curitipao.com.br/roteiros/guia-padarias-curitiba-por-bairro/',
   'https://curitipao.com.br/blog/',
   'https://curitipao.com.br/blog/o-curitipao-continua/',
@@ -3741,7 +3834,8 @@ const publicUrls = [
 ];
 
 const customSitemapDates = {
-  'https://curitipao.com.br/blog/natal-padaria-requinte-curitiba-2026/': '2026-12-11'
+  'https://curitipao.com.br/blog/natal-padaria-requinte-curitiba-2026/': '2026-12-11',
+  'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/': '2026-12-11'
 };
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
