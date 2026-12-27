@@ -8,6 +8,7 @@ const { getDiferencasNatalBodyHtml } = require('./diferencas_natal_article.cjs')
 const { getCalendario2027BodyHtml } = require('./calendario_2027_article.cjs');
 const { getMarketingPadariasBodyHtml } = require('./marketing_padarias_article.cjs');
 const { getInstagramPadariasBodyHtml } = require('./instagram_padarias_article.cjs');
+const { getMelhoresPanetones2026BodyHtml } = require('./melhores_panetones_2026_article.cjs');
 
 function getBuildNow() {
   return process.env.BUILD_TIME ? new Date(process.env.BUILD_TIME) : new Date();
@@ -101,6 +102,9 @@ function renderBody(article) {
   }
   if (article.custom_body === 'instagram_padarias') {
     return getInstagramPadariasBodyHtml();
+  }
+  if (article.custom_body === 'melhores_panetones_2026') {
+    return getMelhoresPanetones2026BodyHtml();
   }
   const [intro, ...sections] = article.body_markdown.split(/(?=^## )/m);
   const callout = article.slug_suggested === invitationArticle

@@ -3831,7 +3831,8 @@ const customSitemapDates = {
   'https://curitipao.com.br/blog/stollen-pandoro-panetone-diferencas/': '2026-12-12',
   'https://curitipao.com.br/blog/calendario-panificacao-2027/': '2026-12-26',
   'https://curitipao.com.br/blog/marketing-para-padarias/': '2026-12-29',
-  'https://curitipao.com.br/blog/o-que-postar-no-instagram-de-uma-padaria/': '2026-12-31'
+  'https://curitipao.com.br/blog/o-que-postar-no-instagram-de-uma-padaria/': '2026-12-31',
+  'https://curitipao.com.br/blog/melhores-panetones-artesanais-curitiba-2026/': '2026-12-27'
 };
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
