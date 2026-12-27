@@ -18,7 +18,36 @@ function isArticlePublished(article, now = getBuildNow()) {
   return new Date(article.publish_at).getTime() <= now.getTime();
 }
 
-const publishedArticles = articles.filter(a => isArticlePublished(a));
+function getPublishTimestamp(article) {
+  const raw = article.publish_at || (article.datePublished ? article.datePublished + 'T00:00:00-03:00' : '1970-01-01T00:00:00-03:00');
+  return new Date(raw).getTime();
+}
+
+const inauguralArticle = {
+  title: 'O CuritiPão continua: do roteiro ao festival, agora um guia permanente',
+  slug_suggested: '/blog/o-curitipao-continua/',
+  category: 'Festival',
+  meta_description: 'O projeto que reuniu 15 padarias de Curitiba em 2026 agora se transforma em uma plataforma permanente sobre a cultura do pão e as histórias de quem assa na capital paranaense.',
+  author: 'Curadoria CuritiPão',
+  datePublished: '2026-11-01',
+  image: '/assets/photos/curitipao-108 (1).jpg',
+  image_alt: 'Pães e fornos de Curitiba',
+  image_width: 1600,
+  image_height: 1068
+};
+
+const publishedArticles = articles
+  .filter(a => isArticlePublished(a))
+  .map((a, idx) => ({ a, idx, ts: getPublishTimestamp(a) }))
+  .sort((x, y) => (y.ts - x.ts) || (x.idx - y.idx))
+  .map(x => x.a);
+
+const allPublishedBlogEntries = [
+  ...publishedArticles.map((a, idx) => ({ a, idx, ts: getPublishTimestamp(a) })),
+  { a: inauguralArticle, idx: publishedArticles.length, ts: getPublishTimestamp(inauguralArticle) }
+]
+  .sort((x, y) => (y.ts - x.ts) || (x.idx - y.idx))
+  .map(x => x.a);
 
 const site = 'https://curitipao.com.br';
 const invitationArticle = '/blog/indicar-cadastrar-padaria-curitipao/';
@@ -37,7 +66,7 @@ function invitation(href, copy) {
 }
 
 function renderBlogCards() {
-  return publishedArticles.map(article => {
+  return allPublishedBlogEntries.map(article => {
     const mediaStyle = article.card_aspect ? ` style="aspect-ratio: ${escapeHtml(article.card_aspect)};"` : '';
     const cardImgPos = article.card_position || article.cover_position;
     const imgStyle = cardImgPos ? ` style="object-position: ${escapeHtml(cardImgPos)};"` : '';
@@ -232,4 +261,30 @@ function writeBlogArticles(wrapPage) {
   console.log(`Generated ${publishedArticles.length} blog articles.`);
 }
 
-module.exports = { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles, isArticlePublished };
+function renderHomeLatestBlogCard() {
+  const latest = allPublishedBlogEntries[0];
+  if (!latest) return '';
+  return `
+      <div style="max-width: 800px; margin: 0 auto;">
+        <article class="card-editorial" style="flex-direction: row; flex-wrap: wrap;">
+          <div class="card-media" style="flex: 1 1 260px; min-width: 0; min-height: 240px;">
+            <img src="${coverPath(latest)}" alt="${escapeHtml(latest.image_alt)}" loading="lazy">
+          </div>
+          <div class="card-body" style="flex: 1 1 260px; min-width: 0;">
+            <span class="card-tag">${escapeHtml(latest.category)}</span>
+            <h3 class="card-title">
+              <a href="${latest.slug_suggested}">${escapeHtml(latest.title)}</a>
+            </h3>
+            <p class="card-desc">
+              ${escapeHtml(latest.meta_description)}
+            </p>
+            <div class="card-footer">
+              <span style="color: var(--color-text-light);">Por ${escapeHtml(latest.author || 'Curadoria CuritiPão')}</span>
+              <a href="${latest.slug_suggested}" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">Ler matéria completa</a>
+            </div>
+          </div>
+        </article>
+      </div>`;
+}
+
+module.exports = { renderBlogCards, renderHomeLatestBlogCard, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles, allPublishedBlogEntries, isArticlePublished };

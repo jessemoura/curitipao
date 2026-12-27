@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles } = require('./blog_articles.cjs');
+const { renderBlogCards, renderHomeLatestBlogCard, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles } = require('./blog_articles.cjs');
 const { getCroissantArticleContent } = require('./croissant_article.cjs');
 const { getStollenArticleContent } = require('./stollen_article.cjs');
 const { renderGuiaPadariasHtml } = require('./guia_padarias_article.cjs');
@@ -542,23 +542,7 @@ const homeContent = `
         </p>
       </div>
 
-      <div style="max-width: 800px; margin: 0 auto;">
-        <article class="card-editorial" style="flex-direction: row; flex-wrap: wrap;">
-          <div class="card-media" style="flex: 1 1 260px; min-width: 0; min-height: 240px;">
-            <img src="/assets/photos/curitipao-108 (1).jpg" alt="Fornos e pães artesanais em Curitiba" loading="lazy">
-          </div>
-          <div class="card-body" style="flex: 1 1 260px; min-width: 0;">
-            <span class="card-tag">Novidades e festival</span>
-            <h3 class="card-title">
-              <a href="/blog/o-curitipao-continua/">O CuritiPão continua: do roteiro ao festival, agora um guia permanente</a>
-            </h3>
-            <p class="card-desc">
-              O projeto que reuniu 15 padarias de Curitiba em 2026 agora se transforma em uma plataforma permanente sobre a cultura do pão e as histórias de quem assa na capital paranaense.
-            </p>
-            <div class="card-footer">
-              <span style="color: var(--color-text-light);">Por Curadoria CuritiPão</span>
-              <a href="/blog/o-curitipao-continua/" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">Ler matéria completa</a>
-            </div>
+      ${renderHomeLatestBlogCard()}
           </div>
         </article>
       </div>
@@ -2593,7 +2577,7 @@ const blogContent = `
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Empreender na Panificação" style="padding: 6px 14px; font-size: 0.82rem;">Empreender na Panificação</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Histórias do pão" style="padding: 6px 14px; font-size: 0.82rem;">Histórias do pão</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Novidades" style="padding: 6px 14px; font-size: 0.82rem;">Novidades</button>
-            <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Novidades e festival" style="padding: 6px 14px; font-size: 0.82rem;">Novidades e festival</button>
+            <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Festival" style="padding: 6px 14px; font-size: 0.82rem;">Festival</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Padarias e pessoas" style="padding: 6px 14px; font-size: 0.82rem;">Padarias e pessoas</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Pães e sabores" style="padding: 6px 14px; font-size: 0.82rem;">Pães e sabores</button>
           </div>
@@ -2602,26 +2586,7 @@ const blogContent = `
 
       <!-- LISTAGEM DE ARTIGOS -->
       <div class="card-grid blog-grid">
-        <!-- Artigo 1 Publicado -->
-        <article class="card-editorial blog-card" data-title="O CuritiPão continua: do roteiro ao festival, agora um guia permanente" data-summary="O projeto que reuniu 15 padarias de Curitiba em 2026 agora se transforma em uma plataforma permanente sobre a cultura do pão." data-category="Novidades e festival">
-          <div class="card-media">
-            <img src="/assets/photos/curitipao-108 (1).jpg" alt="Pães e fornos de Curitiba" loading="lazy">
-          </div>
-          <div class="card-body">
-            <span class="card-tag">Novidades e festival</span>
-            <h3 class="card-title">
-              <a href="/blog/o-curitipao-continua/">O CuritiPão continua: do roteiro ao festival, agora um guia permanente</a>
-            </h3>
-            <p class="card-desc">
-              O projeto que reuniu 15 padarias de Curitiba em 2026 agora se transforma em uma plataforma permanente sobre a cultura do pão e as histórias de quem assa na capital paranaense.
-            </p>
-            <div class="card-footer">
-              <span style="color: var(--color-text-light); font-size: 0.8rem;">Curadoria CuritiPão</span>
-              <a href="/blog/o-curitipao-continua/" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Ler artigo &rarr;</a>
-            </div>
-          </div>
-        </article>
-${renderBlogCards()}
+        ${renderBlogCards()}
       </div>
 
       <!-- ESTADO VAZIO DO BLOG -->
@@ -2671,7 +2636,7 @@ const artigoContent = `
         <span class="sep">/</span>
         <span aria-current="page">O CuritiPão Continua</span>
       </nav>
-      <span class="badge badge-gold" style="margin-bottom: 12px;">Novidades e festival</span>
+      <span class="badge badge-gold" style="margin-bottom: 12px;">Festival</span>
       <h1 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px;">
         O CuritiPão continua: do roteiro ao festival, agora um guia permanente
       </h1>
