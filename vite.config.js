@@ -20,6 +20,7 @@ export default defineConfig({
         roteirosPadariasPorBairro: resolve(import.meta.dirname, 'roteiros/padarias-em-curitiba-por-bairro/index.html'),
         roteirosCroissant: resolve(import.meta.dirname, 'roteiros/onde-comer-croissant-em-curitiba/index.html'),
         roteirosStollen: resolve(import.meta.dirname, 'roteiros/onde-comprar-stollen-em-curitiba/index.html'),
+        roteirosSonho: resolve(import.meta.dirname, 'roteiros/onde-comer-sonho-em-curitiba/index.html'),
         roteirosGuiaPadarias: resolve(import.meta.dirname, 'roteiros/guia-padarias-curitiba-por-bairro/index.html'),
         roteirosModelo: resolve(import.meta.dirname, 'roteiros/modelo/index.html'),
         blog: resolve(import.meta.dirname, 'blog/index.html'),
