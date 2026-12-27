@@ -92,16 +92,17 @@ function getMelhoresPanetones2026BodyHtml() {
       <p>A avaliação contou com Alessandra Vianna, Georgia Guzzo, Michelly Corrêa e Polyana Rodrigues.</p>
       <p>Além das características da massa, a qualidade do chocolate, sua distribuição e a harmonia com os demais ingredientes tiveram papel importante na experiência das juradas.</p>
 
-      <figure class="article-inline-figure">
+      <figure class="article-internal-figure">
         <img
           src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/degustacao-panetones-gotas-chocolate-2026.webp"
           alt="Juradas durante a degustação da categoria artesanal com gotas de chocolate do Ranking Curitidoce de Panetones 2026 em Curitiba."
           width="1200"
           height="800"
+          style="aspect-ratio: 1200 / 800; width: 100%; height: auto;"
           loading="lazy"
           decoding="async"
-        />
-        <figcaption class="article-inline-caption">
+        >
+        <figcaption class="article-internal-caption">
           <span>Degustação da categoria artesanal com gotas de chocolate do Ranking Curitidoce de Panetones 2026. Foto: Anderson Loyola.</span>
         </figcaption>
       </figure>
