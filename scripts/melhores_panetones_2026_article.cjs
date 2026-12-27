@@ -108,16 +108,17 @@ function getMelhoresPanetones2026BodyHtml() {
 
       <h3>1º lugar — Origem Padaria</h3>
       <p><strong>Panettone Artesanal de Chocolate | Nota 9,5</strong></p>
-      <figure class="article-inline-figure article-inline-figure-portrait">
+      <figure class="article-internal-figure" style="max-width: min(100%, 340px);">
         <img
           src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/panetone-chocolate-origem-padaria-2026.webp"
           alt="Panettone Artesanal de Chocolate da Origem Padaria, primeiro colocado na categoria artesanal com gotas de chocolate."
           width="900"
           height="1350"
+          style="aspect-ratio: 900 / 1350; max-height: 460px;"
           loading="lazy"
           decoding="async"
-        />
-        <figcaption class="article-inline-caption">
+        >
+        <figcaption class="article-internal-caption">
           <span>Panettone Artesanal de Chocolate da Origem Padaria, primeiro colocado na categoria artesanal com gotas de chocolate. Foto: Anderson Loyola.</span>
         </figcaption>
       </figure>
@@ -127,16 +128,17 @@ function getMelhoresPanetones2026BodyHtml() {
 
       <h3>2º lugar — Brenda Buher Chocolat</h3>
       <p><strong>Panettone de Chocolate Bean to Bar com Laranja | Nota 9,2</strong></p>
-      <figure class="article-inline-figure article-inline-figure-portrait">
+      <figure class="article-internal-figure" style="max-width: min(100%, 340px);">
         <img
           src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/panetone-chocolate-laranja-brenda-2026.webp"
           alt="Panettone de Chocolate Bean to Bar com Laranja da Brenda Buher Chocolat, segundo colocado na categoria artesanal com gotas de chocolate."
           width="900"
           height="1350"
+          style="aspect-ratio: 900 / 1350; max-height: 460px;"
           loading="lazy"
           decoding="async"
-        />
-        <figcaption class="article-inline-caption">
+        >
+        <figcaption class="article-internal-caption">
           <span>Panettone de Chocolate Bean to Bar com Laranja da Brenda Buher Chocolat, segundo colocado na categoria artesanal com gotas de chocolate. Foto: Anderson Loyola.</span>
         </figcaption>
       </figure>
@@ -146,16 +148,17 @@ function getMelhoresPanetones2026BodyHtml() {
 
       <h3>3º lugar — Maçã Padaria</h3>
       <p><strong>Panettone de Chocolate | Nota 9,0</strong></p>
-      <figure class="article-inline-figure article-inline-figure-portrait">
+      <figure class="article-internal-figure" style="max-width: min(100%, 340px);">
         <img
           src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/panetone-chocolate-maca-padaria-2026.webp"
           alt="Panettone de Chocolate da Maçã Padaria, terceiro colocado na categoria artesanal com gotas de chocolate."
           width="900"
           height="1350"
+          style="aspect-ratio: 900 / 1350; max-height: 460px;"
           loading="lazy"
           decoding="async"
-        />
-        <figcaption class="article-inline-caption">
+        >
+        <figcaption class="article-internal-caption">
           <span>Panettone de Chocolate da Maçã Padaria, terceiro colocado na categoria artesanal com gotas de chocolate. Foto: Anderson Loyola.</span>
         </figcaption>
       </figure>
