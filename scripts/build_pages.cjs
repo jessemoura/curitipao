@@ -3,6 +3,7 @@ const path = require('path');
 const { renderBlogCards, renderHomeLatestBlogCard, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles } = require('./blog_articles.cjs');
 const { getCroissantArticleContent } = require('./croissant_article.cjs');
 const { getStollenArticleContent } = require('./stollen_article.cjs');
+const { getSonhoArticleContent } = require('./sonho_article.cjs');
 const { renderGuiaPadariasHtml } = require('./guia_padarias_article.cjs');
 const totalBlogArticlesCount = 1 + publishedArticles.length;
 
@@ -1519,17 +1520,17 @@ const roteirosContent = `
         <!-- Roteiro 3 -->
         <article class="card-editorial">
           <div class="card-media">
-            <img src="/assets/photos/maca-organica-inteiro.jpg" alt="Sonhos e pães doces" loading="lazy">
+            <img src="/assets/photos/roteiros/onde-comer-sonho-em-curitiba/onde-comer-sonho-em-curitiba.jpg" alt="Sonhos polvilhados com açúcar em uma mesa de padaria." width="1200" height="675" loading="lazy">
           </div>
           <div class="card-body">
             <span class="card-tag">Várias Regiões</span>
-            <h3 class="card-title">Pães Doces, Sonhos & Viennoiserie</h3>
+            <h3 class="card-title"><a href="/roteiros/onde-comer-sonho-em-curitiba/">Onde comer sonho em Curitiba: 7 lugares para conhecer</a></h3>
             <p class="card-desc">
-              Para quem busca o lado doce da panificação: folhados laminados com manteiga pura, sonhos tradicionais e babkas recheadas.
+              Conheça 7 lugares em Curitiba e região para provar sonhos tradicionais de creme e nata e versões criativas com brigadeiro, banoffee e crème brûlée.
             </p>
             <div class="card-footer">
-              <span class="badge badge-gold">Em estruturação</span>
-              <a href="/contato/#sugerir" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Sugerir parada</a>
+              <span class="badge badge-green">Publicado</span>
+              <a href="/roteiros/onde-comer-sonho-em-curitiba/" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.82rem;">Ler roteiro &rarr;</a>
             </div>
           </div>
         </article>
@@ -2465,6 +2466,71 @@ const roteiroStollenHtml = wrapPage({
 });
 fs.writeFileSync('./roteiros/onde-comprar-stollen-em-curitiba/index.html', roteiroStollenHtml, 'utf8');
 console.log('Generated roteiros/onde-comprar-stollen-em-curitiba/index.html');
+
+// -------------------------------------------------------------
+// PAGE 5F: ROTEIRO INDIVIDUAL - ONDE COMER SONHO EM CURITIBA (/roteiros/onde-comer-sonho-em-curitiba/)
+// -------------------------------------------------------------
+ensureDir('./roteiros/onde-comer-sonho-em-curitiba');
+
+const roteiroSonhoUrl = 'https://curitipao.com.br/roteiros/onde-comer-sonho-em-curitiba/';
+const roteiroSonhoImage = 'https://curitipao.com.br/assets/photos/roteiros/onde-comer-sonho-em-curitiba/onde-comer-sonho-em-curitiba.jpg';
+
+const roteiroSonhoSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://curitipao.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Roteiros", "item": "https://curitipao.com.br/roteiros/" },
+        { "@type": "ListItem", "position": 3, "name": "Onde comer sonho em Curitiba", "item": roteiroSonhoUrl }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Onde comer sonho em Curitiba: 7 lugares para conhecer versões tradicionais e criativas",
+      "alternativeHeadline": "Onde comer sonho em Curitiba: 7 lugares para conhecer",
+      "description": "Descubra onde comer sonho em Curitiba e região. Conheça 7 lugares com versões de creme, nata, brigadeiro, banoffee e crème brûlée.",
+      "image": [roteiroSonhoImage],
+      "datePublished": "2026-12-27T20:30:00-03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Ledinara Batista"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CuritiPão",
+        "url": "https://curitipao.com.br",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://curitipao.com.br/assets/logos/curitipao-logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": roteiroSonhoUrl
+      },
+      "keywords": "Onde comer sonho em Curitiba, sonho de padaria Curitiba, sonho crème brûlée Curitiba, sonho banoffee Curitiba, sonho de nata Curitiba"
+    }
+  ]
+};
+
+const roteiroSonhoHtml = wrapPage({
+  title: 'Onde comer sonho em Curitiba: 7 lugares para conhecer',
+  description: 'Descubra onde comer sonho em Curitiba e região. Conheça 7 lugares com versões de creme, nata, brigadeiro, banoffee e crème brûlée.',
+  canonical: '/roteiros/onde-comer-sonho-em-curitiba/',
+  activeRoute: '/roteiros/',
+  ogType: 'article',
+  ogImage: roteiroSonhoImage,
+  ogImageType: 'image/jpeg',
+  ogImageWidth: '1200',
+  ogImageHeight: '675',
+  ogImageAlt: 'Sonhos polvilhados com açúcar em uma mesa de padaria.',
+  schemaJson: roteiroSonhoSchema,
+  content: getSonhoArticleContent()
+});
+fs.writeFileSync('./roteiros/onde-comer-sonho-em-curitiba/index.html', roteiroSonhoHtml, 'utf8');
+console.log('Generated roteiros/onde-comer-sonho-em-curitiba/index.html');
 
 
 // -------------------------------------------------------------
@@ -3812,6 +3878,7 @@ const publicUrls = [
   'https://curitipao.com.br/roteiros/padarias-em-curitiba-por-bairro/',
   'https://curitipao.com.br/roteiros/onde-comer-croissant-em-curitiba/',
   'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/',
+  'https://curitipao.com.br/roteiros/onde-comer-sonho-em-curitiba/',
   'https://curitipao.com.br/roteiros/guia-padarias-curitiba-por-bairro/',
   'https://curitipao.com.br/blog/',
   'https://curitipao.com.br/blog/o-curitipao-continua/',
@@ -3832,7 +3899,8 @@ const customSitemapDates = {
   'https://curitipao.com.br/blog/calendario-panificacao-2027/': '2026-12-26',
   'https://curitipao.com.br/blog/marketing-para-padarias/': '2026-12-29',
   'https://curitipao.com.br/blog/o-que-postar-no-instagram-de-uma-padaria/': '2026-12-31',
-  'https://curitipao.com.br/blog/melhores-panetones-artesanais-curitiba-2026/': '2026-12-27'
+  'https://curitipao.com.br/blog/melhores-panetones-artesanais-curitiba-2026/': '2026-12-27',
+  'https://curitipao.com.br/roteiros/onde-comer-sonho-em-curitiba/': '2026-12-27'
 };
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
