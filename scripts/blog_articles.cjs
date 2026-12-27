@@ -20,7 +20,7 @@ function isArticlePublished(article, now = getBuildNow()) {
 }
 
 function getPublishTimestamp(article) {
-  const raw = article.publish_at || (article.datePublished ? article.datePublished + 'T00:00:00-03:00' : '1970-01-01T00:00:00-03:00');
+  const raw = article.sort_date ? (article.sort_date + 'T00:00:00-03:00') : (article.publish_at || (article.datePublished ? article.datePublished + 'T00:00:00-03:00' : '1970-01-01T00:00:00-03:00'));
   return new Date(raw).getTime();
 }
 
