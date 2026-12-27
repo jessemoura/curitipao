@@ -1,11 +1,10 @@
 const fs = require('fs');
 const path = require('path');
-const { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle } = require('./blog_articles.cjs');
+const { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles } = require('./blog_articles.cjs');
 const { getCroissantArticleContent } = require('./croissant_article.cjs');
 const { getStollenArticleContent } = require('./stollen_article.cjs');
 const { renderGuiaPadariasHtml } = require('./guia_padarias_article.cjs');
-const blogArticlesData = require('../content/blog/articles.json');
-const totalBlogArticlesCount = 1 + blogArticlesData.length;
+const totalBlogArticlesCount = 1 + publishedArticles.length;
 
 // Helper to create directories
 function ensureDir(dir) {
@@ -2281,7 +2280,7 @@ const roteiro15PadariasHtml = wrapPage({
   canonical: '/roteiros/padarias-em-curitiba-por-bairro/',
   activeRoute: '/roteiros/',
   ogType: 'article',
-  ogImage: 'https://curitipao.com.br/assets/photos/curitipao-111.jpg',
+  ogImage: 'https://curitipao.com.br/assets/photos/blog/festival-conjunto-paes.jpg',
   schemaJson: roteiro15PadariasSchema,
   content: roteiro15PadariasContent
 });
@@ -2591,6 +2590,7 @@ const blogContent = `
           </span>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <button type="button" class="btn btn-secondary blog-filter-btn active" data-category="all" id="blog-all-filter-btn" style="padding: 6px 14px; font-size: 0.82rem;">Todos (${totalBlogArticlesCount})</button>
+            <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Empreender na Panificação" style="padding: 6px 14px; font-size: 0.82rem;">Empreender na Panificação</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Histórias do pão" style="padding: 6px 14px; font-size: 0.82rem;">Histórias do pão</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Novidades" style="padding: 6px 14px; font-size: 0.82rem;">Novidades</button>
             <button type="button" class="btn btn-secondary blog-filter-btn" data-category="Novidades e festival" style="padding: 6px 14px; font-size: 0.82rem;">Novidades e festival</button>
@@ -3849,7 +3849,10 @@ const customSitemapDates = {
   'https://curitipao.com.br/blog/natal-padaria-requinte-curitiba-2026/': '2026-12-11',
   'https://curitipao.com.br/roteiros/onde-comprar-stollen-em-curitiba/': '2026-12-11',
   'https://curitipao.com.br/blog/pandoro-pao-de-natal-italiano/': '2026-12-12',
-  'https://curitipao.com.br/blog/stollen-pandoro-panetone-diferencas/': '2026-12-12'
+  'https://curitipao.com.br/blog/stollen-pandoro-panetone-diferencas/': '2026-12-12',
+  'https://curitipao.com.br/blog/calendario-panificacao-2027/': '2026-12-26',
+  'https://curitipao.com.br/blog/marketing-para-padarias/': '2026-12-29',
+  'https://curitipao.com.br/blog/o-que-postar-no-instagram-de-uma-padaria/': '2026-12-31'
 };
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

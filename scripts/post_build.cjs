@@ -122,7 +122,9 @@ const essentialFiles = [
   'roteiros/onde-comprar-stollen-em-curitiba/index.html',
   'roteiros/guia-padarias-curitiba-por-bairro/index.html',
   'blog/index.html',
-  ...articles.map(({ slug_suggested }) => slug_suggested.slice(1) + 'index.html'),
+  ...articles
+    .filter(a => !a.publish_at || new Date(a.publish_at).getTime() <= (process.env.BUILD_TIME ? new Date(process.env.BUILD_TIME) : new Date()).getTime())
+    .map(({ slug_suggested }) => slug_suggested.slice(1) + 'index.html'),
   'api/contato.php'
 ];
 

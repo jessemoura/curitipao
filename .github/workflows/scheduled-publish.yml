@@ -1,0 +1,41 @@
+name: Agendamento de Publicacao CuritiPao
+
+on:
+  schedule:
+    # 09:00 America/Sao_Paulo (UTC-3) = 12:00 UTC nos dias 29 e 31 de dezembro
+    - cron: '0 12 29,31 12 *'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portal-source
+        uses: actions/checkout@v4
+        with:
+          ref: portal-source
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static portal (filtered by publish_at)
+        run: npm run build
+
+      - name: Publish dist to curitipao-portal main
+        if: env.PORTAL_DEPLOY_TOKEN != ''
+        env:
+          PORTAL_DEPLOY_TOKEN: ${{ secrets.PORTAL_DEPLOY_TOKEN }}
+        run: |
+          cd dist
+          git init
+          git config user.name "CuritiPao Scheduler"
+          git config user.email "bot@curitipao.com.br"
+          git add -A
+          git commit -m "chore(schedule): publicar artigos agendados ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push --force "https://x-access-token:${PORTAL_DEPLOY_TOKEN}@github.com/jessemoura/curitipao-portal.git" HEAD:main

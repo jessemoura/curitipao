@@ -5,6 +5,20 @@ const articles = require('../content/blog/articles.json');
 const { getNatalRequinteBodyHtml } = require('./natal_requinte_article.cjs');
 const { getPandoroBodyHtml } = require('./pandoro_article.cjs');
 const { getDiferencasNatalBodyHtml } = require('./diferencas_natal_article.cjs');
+const { getCalendario2027BodyHtml } = require('./calendario_2027_article.cjs');
+const { getMarketingPadariasBodyHtml } = require('./marketing_padarias_article.cjs');
+const { getInstagramPadariasBodyHtml } = require('./instagram_padarias_article.cjs');
+
+function getBuildNow() {
+  return process.env.BUILD_TIME ? new Date(process.env.BUILD_TIME) : new Date();
+}
+
+function isArticlePublished(article, now = getBuildNow()) {
+  if (!article || !article.publish_at) return true;
+  return new Date(article.publish_at).getTime() <= now.getTime();
+}
+
+const publishedArticles = articles.filter(a => isArticlePublished(a));
 
 const site = 'https://curitipao.com.br';
 const invitationArticle = '/blog/indicar-cadastrar-padaria-curitipao/';
@@ -13,7 +27,7 @@ const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => htmlEntities[char]);
 const resolveAssetPath = value => (String(value || '').startsWith('/') ? value : '/assets/photos/blog/' + value);
 const coverPath = article => resolveAssetPath(article.image);
-const blogUrls = articles.map(article => site + article.slug_suggested);
+const blogUrls = publishedArticles.map(article => site + article.slug_suggested);
 
 function invitation(href, copy) {
   return `<aside class="roteiro-how-to-use blog-invitation">
@@ -23,7 +37,7 @@ function invitation(href, copy) {
 }
 
 function renderBlogCards() {
-  return articles.map(article => {
+  return publishedArticles.map(article => {
     const mediaStyle = article.card_aspect ? ` style="aspect-ratio: ${escapeHtml(article.card_aspect)};"` : '';
     const cardImgPos = article.card_position || article.cover_position;
     const imgStyle = cardImgPos ? ` style="object-position: ${escapeHtml(cardImgPos)};"` : '';
@@ -49,6 +63,15 @@ function renderBody(article) {
   }
   if (article.custom_body === 'diferencas_natal') {
     return getDiferencasNatalBodyHtml();
+  }
+  if (article.custom_body === 'calendario_2027') {
+    return getCalendario2027BodyHtml();
+  }
+  if (article.custom_body === 'marketing_padarias') {
+    return getMarketingPadariasBodyHtml();
+  }
+  if (article.custom_body === 'instagram_padarias') {
+    return getInstagramPadariasBodyHtml();
   }
   const [intro, ...sections] = article.body_markdown.split(/(?=^## )/m);
   const callout = article.slug_suggested === invitationArticle
@@ -85,7 +108,7 @@ function renderSeriesNav(article) {
 }
 
 function writeBlogArticles(wrapPage) {
-  for (const article of articles) {
+  for (const article of publishedArticles) {
     const title = escapeHtml(article.title);
     const coverUrl = site + coverPath(article);
     const ogImage = article.share_image ? site + resolveAssetPath(article.share_image) : coverUrl;
@@ -206,7 +229,7 @@ function writeBlogArticles(wrapPage) {
     fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, html.replace(/[ \t]+$/gm, ''), 'utf8');
   }
-  console.log(`Generated ${articles.length} blog articles.`);
+  console.log(`Generated ${publishedArticles.length} blog articles.`);
 }
 
-module.exports = { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle };
+module.exports = { renderBlogCards, writeBlogArticles, blogUrls, invitation, invitationArticle, publishedArticles, isArticlePublished };
