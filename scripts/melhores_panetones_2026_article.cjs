@@ -216,46 +216,48 @@ function getMelhoresPanetones2026BodyHtml() {
 
       <h2>Onde assistir à degustação de panetones?</h2>
       <p>Os episódios completos do Ranking Curitidoce de Panetones 2026 estão disponíveis no YouTube, com as avaliações, comentários dos jurados e a revelação das marcas participantes.</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
-        <article class="card-editorial">
-          <div class="card-media" style="aspect-ratio: 1200 / 675;">
-            <a href="https://www.youtube.com/watch?v=nHrRxIQfqkM" target="_blank" rel="noopener noreferrer" aria-label="Assistir à degustação de panetones de frutas no YouTube">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; align-items: stretch;">
+        <article class="card-editorial" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="card-media" style="aspect-ratio: 16 / 9; overflow: hidden;">
+            <a href="https://www.youtube.com/watch?v=nHrRxIQfqkM" target="_blank" rel="noopener noreferrer" aria-label="Assistir à degustação de panetones de frutas no YouTube" style="display: block; width: 100%; height: 100%;">
               <img
                 src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/ranking-curitidoce-panetones-2026.jpg"
                 alt="Jurados durante a degustação às cegas da categoria artesanal de frutas do Ranking Curitidoce de Panetones 2026 em Curitiba."
                 width="1200"
                 height="675"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;"
                 loading="lazy"
                 decoding="async"
               >
             </a>
           </div>
-          <div class="card-body">
+          <div class="card-body" style="display: flex; flex-direction: column; flex: 1;">
             <p class="article-internal-caption" style="margin-top: 0; margin-bottom: 0.5rem;">Foto: Anderson Loyola</p>
             <h3 class="card-title" style="margin-top: 0;">Degustação de panetones de frutas</h3>
-            <div class="card-footer">
+            <div class="card-footer" style="margin-top: auto;">
               <a href="https://www.youtube.com/watch?v=nHrRxIQfqkM" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
             </div>
           </div>
         </article>
 
-        <article class="card-editorial">
-          <div class="card-media" style="aspect-ratio: 1200 / 800;">
-            <a href="https://www.youtube.com/watch?v=4h_B4F0JdjY" target="_blank" rel="noopener noreferrer" aria-label="Assistir à degustação de panetones com gotas de chocolate no YouTube">
+        <article class="card-editorial" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="card-media" style="aspect-ratio: 16 / 9; overflow: hidden;">
+            <a href="https://www.youtube.com/watch?v=4h_B4F0JdjY" target="_blank" rel="noopener noreferrer" aria-label="Assistir à degustação de panetones com gotas de chocolate no YouTube" style="display: block; width: 100%; height: 100%;">
               <img
                 src="/assets/photos/blog/melhores-panetones-artesanais-curitiba-2026/degustacao-panetones-gotas-chocolate-2026.webp"
                 alt="Juradas durante a degustação da categoria artesanal com gotas de chocolate do Ranking Curitidoce de Panetones 2026 em Curitiba."
                 width="1200"
                 height="800"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;"
                 loading="lazy"
                 decoding="async"
               >
             </a>
           </div>
-          <div class="card-body">
+          <div class="card-body" style="display: flex; flex-direction: column; flex: 1;">
             <p class="article-internal-caption" style="margin-top: 0; margin-bottom: 0.5rem;">Foto: Anderson Loyola</p>
             <h3 class="card-title" style="margin-top: 0;">Degustação de panetones com gotas de chocolate</h3>
-            <div class="card-footer">
+            <div class="card-footer" style="margin-top: auto;">
               <a href="https://www.youtube.com/watch?v=4h_B4F0JdjY" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
             </div>
           </div>
