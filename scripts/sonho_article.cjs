@@ -102,10 +102,10 @@ function getSonhoArticleContent() {
         <h2>3. Padaria América</h2>
         <figure class="article-internal-figure" style="max-width: min(100%, 400px);">
           <img
-            src="/assets/photos/roteiros/onde-comer-sonho-em-curitiba/sonho-padaria-america-curitiba.webp"
+            src="/assets/photos/roteiros/onde-comer-sonho-em-curitiba/sonho-padaria-america-curitiba-atualizada.webp"
             alt="Sonho da Padaria América em Curitiba."
-            width="447"
-            height="447"
+            width="900"
+            height="900"
             style="width: 100%; height: auto; aspect-ratio: 1 / 1;"
             loading="lazy"
             decoding="async"
